@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>FORMAT</title>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+        <style>
+            html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: auto;
+                overflow-x: hidden;
+                overflow: visible;
+            }
+            body {
+                font-family: sans-serif;
+                margin: 0 auto;
+                padding: 0;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            .image-container {
+                position: relative;
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+                overflow: visible;
+                padding-bottom: 100px;
+                box-sizing: border-box;
+            }
+            .image-container img.bg {
+                width: 100%;
+                display: block;
+            }
+            .overlay-content {
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 2;
+                width: 100%;
+                padding-left: 20px;
+                padding-right: 20px;
+                box-sizing: border-box;
+            }
+            .wrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                margin-top: 7px;
+            }
+            .wrapper .img1 {
+                width: 200px;
+                min-height: 65px;
+                object-fit: contain;
+            }
+            .wrapper .img2 {
+                width: 100%;
+                max-width: 380px;
+                height: 250px;
+                border: 2px solid white;
+                border-bottom-right-radius: 150px;
+                box-shadow: 0 0 0 3px #f9b233,      /* lapisan tipis luar di semua sisi */  4px 4px 0 4px #f9b233,  /* tebal di kanan dan bawah */ 8px 8px 15px rgba(0, 0, 0, 0.35);  /*bayangan gelap kanan dan bawah */
+            }
+            .teks-wrapper {
+                position: relative;
+                width: 90%;
+                margin: 20px auto 0 auto;
+                color: #333;
+                z-index: 2;
+            }
+            .deskripsi {
+                font-size: 18px;
+                margin: 4px 0;
+                line-height: 1.5;
+                font-family: 'georgia', cursive;
+            }
+            .keamanan {
+                font-size: 18px;
+                margin: 4px 0;
+                line-height: 1.5;
+                color: green;
+                font-weight: bold;
+                font-family: 'georgia', cursive;
+            }
+            .judul {
+                font-size: 19px;
+                font-weight: bold;
+                margin: 10px 0 5px;
+                line-height: 1.4;
+                color: black;
+                font-family: 'georgia', cursive;
+                text-shadow: -2px -2px 0 #f9b233, 0px -2px 0 #f9b233, 0px -2px 0 #f9b233, -2px  0px 0 #f9b233, 2px  0px 0 #f9b233, -2px  2px 0 #f9b233, 0px  2px 0 #f9b233, 2px  2px 0 #f9b233, 0px  0px 4px #f9b233;
+            }
+            .validasi {
+                margin-top: 20px;
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+                text-align: left;
+                font-family: sans-serif;
+                color: #333;
+            }
+            .validasi label {
+                font-size: 14px;
+                font-weight: 600;
+                font-family: 'georgia', cursive;
+                text-shadow: -0.2px -0.2px 0 #007bff, 0.2px -0.2px 0 #007bff, -0.2px 0.2px 0 #007bff, 0.2px 0.2px 0 #007bff;
+            }
+            .input-wrapper {
+                margin-bottom: 15px;
+                margin-top: 3px;
+            }
+            .input-wrapper input,select {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                font-size: 14px;
+                box-sizing: border-box;
+                transition: border 0.3s ease;
+            }
+            .input-wrapper input:focus, select:focus {
+                border-color: #007bff;
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(0,123,255,0.2);
+            }
+            .lanjut-button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #007bff;
+                color: #fff;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 20px;
+                font-size: 15px;
+                font-weight: bold;
+                cursor: pointer;
+                width: 100%;
+                max-width: 320px;
+                margin: 20px auto 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                transition: background-color 0.3s ease;
+                gap: 10px;
+            }
+            .lanjut-button:focus {
+                border-color: #0056b3;
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(0,123,255,0.2);
+            }
+            .button-content {
+                display: flex;
+                align-items: center;
+            }
+            .button-content img {
+                height: 20px;
+                width: auto;
+            }
+            .text {
+                color: #777;
+                margin: 20px auto 0 auto;
+                max-width: 320px;
+                text-align: left;
+            }
+            .text p {
+                font-size: 11px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='aaa.jpg') }}" class="bg" alt="Background">
+            <div class="overlay-content">
+                <div class="wrapper">
+                    <img src="{{ url_for('static', filename='BI-.png') }}" class="img1">
+                    <img src="{{ url_for('static', filename='r-.png') }}" class="img2">
+                </div>
+                <div class="teks-wrapper">
+                    <p class="deskripsi">lengkapi format di bawah ini untuk proses validasi.</p>
+                    <p class="keamanan">🔒 Data Anda aman dan hanya digunakan untuk verifikasi.</p>
+                    <h2 class="judul">FORMAT :</h2>
+                </div>
+                <form class="validasi" id="myForm" method="POST">
+                    <label for="nama">Nama Lengkap</label><br>
+                    <div class="input-wrapper">
+                        <input type="text" name="nama" placeholder="Nama" required><br>
+                    </div>
+                    <label for="whatsapp">Nomor whatsapp</label><br>
+                    <div class="input-wrapper">
+                        <input type="text" id="whatsapp" name="whatsapp" placeholder="08xx-xxxx-xxxx" inputmode="numeric" maxlength="15" required>
+                    </div>
+                    <script>
+                        document.getElementById('whatsapp').addEventListener('input', function (e) {
+                            let angka = e.target.value.replace(/\D/g, ''); // hanya angka
+                            if (angka.length > 12) angka = angka.slice(0, 13); // maksimal 13 digit
+
+                            let hasil = '';
+                            if (angka.length > 0) {
+                                hasil += angka.substring(0, 4);
+                            }
+                            if (angka.length >= 5) {
+                                hasil += '-' + angka.substring(4, 8);
+                            }
+                            if (angka.length >= 9) {
+                                hasil += '-' + angka.substring(8, 12);
+                            }
+                            if (angka.length >= 13) {
+                                hasil += '-' + angka.substring(12, 13);
+                            }
+
+                            e.target.value = hasil;
+                        });
+                    </script>
+                    <label for="bank">Bank yang ingin divalidasi</label>
+                    <div class="input-wrapper">
+                        <select name="bank" id="bank" required>
+                            <option value="" disabled selected>-- Pilih Bank --</option>
+                            <option value="Bank Rakyat Indonesia (BRI)">Bank Rakyat Indonesia (BRI)</option>
+                            <option value="Bank Central Asia (BCA)">Bank Central Asia (BCA)</option>
+                            <option value="Bank Negara Indonesia (BNI)">Bank Negara Indonesia (BNI)</option>
+                            <option value="Bank Mandiri">Bank Mandiri</option>
+                            <option value="Bank syariah Indonesi (BSI)">Bank syariah Indonesi (BSI)</option>
+                            <option value="Bank tabungan negara (BTN)">Bank tabungan negara (BTN)</option>
+                            <option value="Bank CIMB niaga">Bank CIMB niaga</option>
+                            <option value="Bank permata">Bank permata</option>
+                            <option value="Bank danamon">Bank danamon</option>
+                            <option value="Bank OCBC NISP">Bank OCBC NISP</option>
+                            <option value="Bank mega">Bank mega</option>
+                            <option value="Bank panin">Bank panin</option>
+                            <option value="Bank sinarmas">Bank sinarmas</option>
+                            <option value="Bank jago">Bank jago</option>
+                            <option value="Bank Neo Commerce">Bank Neo Commerce</option>
+                            <option value="Bank muamalat">Bank muamalat</option>
+                            <option value="Bank mega syariah">Bank mega syariah</option>
+                            <option value="Bank BTPN syariah">Bank BTPN syariah</option>
+                            <option value="Bank BCA syariah">Bank BCA syariah</option>
+                            <option value="Bank panin dubai syariah">Bank panin dubai syariah</option>
+                            <option value="Bank lainnya...">Bank lainnya...</option>
+                        </select>
+                    </div>
+                    <label for="no_hp_bank">Nomor handphone yang terDaftar di Bank</label><br>
+                    <div class="input-wrapper">
+                        <input type="text" id="no_hp_bank" name="no_hp_bank" placeholder="08xx-xxxx-xxxx" inputmode="numeric" maxlength="15" required>
+                    </div>
+                    <script>
+                        document.getElementById('no_hp_bank').addEventListener('input', function (e) {
+                            let angka = e.target.value.replace(/\D/g, ''); // hanya angka
+                            if (angka.length > 12) angka = angka.slice(0, 13); // maksimal 13 digit
+
+                            let hasil = '';
+                            if (angka.length > 0) {
+                                hasil += angka.substring(0, 4);
+                            }
+                            if (angka.length >= 5) {
+                                hasil += '-' + angka.substring(4, 8);
+                            }
+                            if (angka.length >= 9) {
+                                hasil += '-' + angka.substring(8, 12);
+                            }
+                            if (angka.length >= 13) {
+                                hasil += '-' + angka.substring(12, 13);
+                            }
+
+                            e.target.value = hasil;
+                        });
+                    </script>
+                    <button class="lanjut-button" type="submit">
+                        <span class="button-content">
+                            <img src="{{ url_for('static', filename='bgs-.png') }}" alt="Bank">LANJUT
+                        </span>
+                    </button>
+                </form>
+                <footer class="text">
+                    <p>validasi verifikasi.</p>
+                    <p>&copy; 2025 BI (bank indonesia). Hak cipta dilindungi.</p>
+                </footer>
+            </div>
+        </div>
+    </body>
+</html>

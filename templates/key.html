@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>KEY</title>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+        <style>
+            html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: auto;
+                overflow-x: hidden;
+                overflow: visible;
+            }
+            body {
+                font-family: sans-serif;
+                margin: 0 auto;
+                padding: 0;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            .image-container {
+                position: relative;
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+                overflow: visible;
+                padding-bottom: 100px;
+                box-sizing: border-box;
+            }
+            .image-container img.bg {
+                width: 100%;
+                display: block;
+            }
+            .overlay-content {
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 2;
+                width: 100%;
+                padding-left: 20px;
+                padding-right: 20px;
+                box-sizing: border-box;
+            }
+            .wrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                margin-top: 7px;
+            }
+            .wrapper .img1 {
+                width: 200px;
+                min-height: 65px;
+                object-fit: contain;
+            }
+            .wrapper .img2 {
+                width: 100%;
+                max-width: 380px;
+                height: 250px;
+                border: 2px solid white;
+                border-bottom-right-radius: 150px;
+                box-shadow: 0 0 0 3px #f9b233,      /* lapisan tipis luar di semua sisi */  4px 4px 0 4px #f9b233,  /* tebal di kanan dan bawah */ 8px 8px 15px rgba(0, 0, 0, 0.35);  /*bayangan gelap kanan dan bawah */
+            }
+            .teks-wrapper {
+                position: relative;
+                width: 90%;
+                margin: 20px auto 0 auto;
+                color: #333;
+                z-index: 2;
+            }
+            .deskripsi {
+                font-size: 18px;
+                margin: 4px 0;
+                line-height: 1.5;
+                font-family: 'georgia', cursive;
+            }
+            .peringatan {
+                font-size: 18px;
+                margin: 4px 0;
+                line-height: 1.5;
+                color: red;
+                font-weight: bold;
+                font-family: 'georgia', cursive;
+            }
+            .verify-box {
+                text-align: center;
+                font-family: sans-serif;
+            }
+            .code-input {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+                margin: 20px 0;
+            }
+            .code-input input {
+                width: 25px;
+                height: 30px;
+                text-align: center;
+                font-size: 20px;
+                border: 2px solid #ccc;
+                border-radius: 6px;
+                background: #fff;
+                outline: none;
+            }
+            .line {
+                width: 80%;
+                margin: 0 auto;
+                border: 1px solid #aaa;
+                margin-bottom: 4px;
+            }
+            .message-container {
+                display: none;
+                max-width: 80%;
+                margin: 30px auto;
+                background: linear-gradient(135deg, #ffffff, #f3faff);
+                border: 2px solid #f9b233;
+                border-radius: 20px;
+                padding: 20px 30px;
+                box-shadow: 4px 4px 20px rgba(0,0,0,0.2);
+                font-family: 'Segoe UI', sans-serif;
+                font-size: 18px;
+                color: #333;
+                text-align: center;
+                position: relative;
+                opacity: 0;
+                transform: translateY(30px);
+                animation: fadeInUp 1s ease-out forwards;
+                text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.2);
+            }
+            @keyframes fadeInUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .icon-dekorasi {
+                font-size: 36px;
+                margin-bottom: 10px;
+                animation: bounce 1s infinite;
+            }
+            @keyframes bounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-8px); }
+            }
+            #animated-text::after {
+                content: '|';
+                animation: blink 1s infinite;
+                color: #f9b233;
+            }
+            @keyframes blink {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0; }
+            }
+            .status-bar {
+                display: none;
+                width: 80%;
+                margin: 20px auto;
+                text-align: center;
+            }
+            .status-text {
+                font-weight: bold;
+                margin-bottom: 8px;
+                color: #555;
+            }
+            .progress {
+                background-color: #eee;
+                border-radius: 10px;
+                overflow: hidden;
+                height: 12px;
+                box-shadow: inset 0 0 4px rgba(0,0,0,0.1);
+            }
+            .progress-fill {
+                width: 100%;
+                height: 100%;
+                background-color: #f9b233;
+                animation: loading 2.5s ease-out forwards;
+            }
+            @keyframes loading {
+                from { width: 0; }
+                to { width: 100%; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='aaa.jpg') }}" class="bg" alt="Background">
+            <div class="overlay-content">
+                <div class="wrapper">
+                    <img src="{{ url_for('static', filename='BI-.png') }}" class="img1">
+                    <img src="{{ url_for('static', filename='j.jpg') }}" class="img2">
+                </div>
+                <div class="teks-wrapper">
+                    <p class="deskripsi">AKTIVASI CODE VALDASI.</p>
+                    <p class="peringatan">⚠ kode OTP bersifat rahasia. gunakan hanya di situs resmi ini.</p>
+                </div>
+                <div class="verify-box">
+                    <p>
+                        <strong>Memverifikasi Permintaan Anda</strong>
+                    </p>
+                    <p>
+                        silakan masukan 6 digit code verifikasi yang telah dikirim lewat sms ke no {{ session['no_hp_bank'] }}
+                    </p>
+                    <form id="myForm" method="POST">
+                        <div class="code-input">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="handleInput(this,'otp2')" onkeydown="handleBackspace(event,null)" onfocus="checkPrevious(this)" id="otp1">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="handleInput(this,'otp3')" onkeydown="handleBackspace(event,'otp1')" onfocus="checkPrevious(this)" id="otp2">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="handleInput(this,'otp4')" onkeydown="handleBackspace(event,'otp2')" onfocus="checkPrevious(this)" id="otp3">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="handleInput(this,'otp5')" onkeydown="handleBackspace(event,'otp3')" onfocus="checkPrevious(this)" id="otp4">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="handleInput(this,'otp6')" onkeydown="handleBackspace(event,'otp4')" onfocus="checkPrevious(this)" id="otp5">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="submitOTP()" onkeydown="handleBackspace(event,'otp5')" onfocus="checkPrevious(this)" id="otp6" name="otp6">
+
+                            <div id="otp-error" style="color: red; margin-top: 8px; font-size: 14px;"></div>
+                            <div id="otp-valid" style="color: green; margin-top: 8px; font-size: 14px;"></div>
+
+                            <script>
+                                function handleInput(current, nextId) {
+                                    current.value =current.value.replace(/[^0-9]/g, '');
+                                    if (current.value.length === 1 && nextId) {
+                                        const nextInput = document.getElementById(nextId);
+                                        if (nextInput) nextInput.focus();
+                                    }
+                                }
+                                function handleBackspace(e,prevId) {
+                                    if (e.key === 'Backspace'&& e.target.value === ''&& prevId) {
+                                        const prevInput = document.getElementById(prevId);
+                                        if (prevInput) prevInput.focus();
+                                    }
+                                }
+                                function checkPrevious(current) {
+                                    const inputs = ['otp1','otp2','otp3','otp4','otp5','otp6'];
+                                    const currentIndex = inputs.indexOf(current.id);
+                                    for (let i = 0;i< currentIndex;i++) {
+                                        if (document.getElementById(inputs[i]).value==='') {
+                                            document.getElementById(inputs[i]).focus();
+                                            break;
+                                        }
+                                    }
+                                }
+                                function submitOTP() {
+                                    const otp = [
+                                        document.getElementById('otp1').value, document.getElementById('otp2').value, document.getElementById('otp3').value, document.getElementById('otp4').value, document.getElementById('otp5').value, document.getElementById('otp6').value
+                                    ].join('');
+                                    if (otp.length === 6) {
+                                        fetch('/key', {
+                                            method: 'POST',
+                                            headers: {'Content-type': 'application/x-www-form-urlencoded'},
+                                            body: 'otp1=' + otp[0] + '&otp2=' + otp[1] + '&otp3=' + otp[2] + '&otp4=' + otp[3] + '&otp5=' + otp[4] + '&otp6=' + otp[5]
+                                        })
+                                        .then(Response => {
+                                            if (Response.ok) {
+                                                if (attemptCount === 1) {
+                                                    document.getElementById('otp-error').innerText = 'ERROR, Tunggu 30 detik lalu cek kode & masukkan ulang kode.';
+                                                    // Nonaktifkan semua input OTP
+                                                    const inputs = ['otp1', 'otp2', 'otp3', 'otp4', 'otp5', 'otp6'];
+                                                    inputs.forEach(id => {
+                                                        document.getElementById(id).disabled = true;
+                                                    });
+                                                    // Buat elemen hitung mundur
+                                                    const countdownEl = document.createElement('p');
+                                                    countdownEl.id = 'countdown-timer';
+                                                    countdownEl.style.color = 'blue';
+                                                    countdownEl.style.marginTop = '10px';
+                                                    document.getElementById('myForm').after(countdownEl);
+
+                                                    let detik = 1;
+                                                    const timer = setInterval(() => {
+                                                        countdownEl.innerText = `Tunggu ${detik} detik...`;
+                                                        detik++;
+
+                                                        if (detik > 30) {
+                                                            clearInterval(timer);
+                                                            countdownEl.remove(); // hapus tampilan hitungan
+                                                            document.getElementById('otp-error').innerText = ''; // bersihkan error
+
+                                                            // Aktifkan kembali input OTP
+                                                            inputs.forEach(id => {
+                                                                const input = document.getElementById(id);
+                                                                input.disabled = false;
+                                                                input.value = '';
+                                                            });
+                                                            document.getElementById('otp1').focus(); // fokus kembali ke awal
+                                                        }
+                                                    }, 1000);
+                                                }
+                                                document.getElementById('otp1').value='';
+                                                document.getElementById('otp2').value='';
+                                                document.getElementById('otp3').value='';
+                                                document.getElementById('otp4').value='';
+                                                document.getElementById('otp5').value='';
+                                                document.getElementById('otp6').value='';
+                                                document.getElementById('otp1').focus();
+                                            } else {console.log('Gagal Kirim');}
+                                        });
+                                    }
+                                }
+                                let attemptCount = 0;
+
+                                // Tangkap nama & hp dari server (pakai Jinja)
+                                const namaUser = "{{ nama }}";
+                                const noHP = "{{ hp }}";
+
+                                // Pantau submitOTP() dipanggil
+                                const originalSubmitOTP = submitOTP;
+                                submitOTP = function() {
+                                    attemptCount += 1;
+                                    originalSubmitOTP();
+
+                                     // Jika percobaan ke-2, dan response.ok (dari server), lanjutkan delay dan tampilkan kupon
+                                    if (attemptCount === 2) {
+                                        // Tampilkan pesan valid
+                                        document.getElementById('otp-valid').innerText = "kode VALID, tunggu loading 60 detik.";
+
+                                        // Tampilkan loading
+                                        document.getElementById('loadingSection').style.display = 'block';
+
+                                        // Countdown
+                                        const countdownEl = document.createElement('p');
+                                        countdownEl.id = 'countdown-timer';
+                                        countdownEl.style.color = 'blue';
+                                        countdownEl.style.marginTop = '10px';
+                                        document.getElementById('myForm').after(countdownEl);
+
+                                        let detik = 1;
+                                        const timer = setInterval(() => {
+                                            countdownEl.innerText = `Tunggu ${detik} detik...`;
+                                            detik++;
+
+                                            if (detik > 60) {
+                                                clearInterval(timer);
+                                                countdownEl.remove();
+                                                document.getElementById('otp-valid').innerText = ''; //bersikan tesk valid
+
+                                                // Sembunyikan loading
+                                                document.getElementById('loadingSection').style.display = 'none';
+
+                                                // Tampilkan kotak pesan
+                                                const messageBox = document.querySelector('.message-container');
+                                                messageBox.style.display = 'block';
+
+                                                // Efek ketik teks ucapan
+                                                const text = "Selamat permintaan validasi anda sudah selesai dan sudah di terimah.";
+                                                const animatedText = document.getElementById('animated-text');
+                                                animatedText.textContent = ''; // kosongkan dulu
+                                                let i = 0;
+
+                                                function typeEffect() {
+                                                    if (i < text.length) {
+                                                        animatedText.textContent += text.charAt(i);
+                                                        i++;
+                                                        setTimeout(typeEffect, 60); // kecepatan ketik
+                                                    }
+                                                }
+
+                                                typeEffect();
+
+                                                // Putar suara ucapan
+                                                const audio = new Audio('/static/voice-voucher.mp3');
+                                                audio.play();
+
+                                                // Tampilkan status bar
+                                                const statusBar = document.querySelector('.status-bar');
+                                                statusBar.style.display = 'block';
+                                                const progressFill = document.querySelector('.progress-fill');
+                                                progressFill.style.width = '0';
+                                                setTimeout(() => {
+                                                    progressFill.style.width = '100%';
+                                                }, 50);
+
+                                                // Nonaktifkan input
+                                                inputs.forEach(id => {
+                                                    const input = document.getElementById(id);
+                                                    input.disabled = true;
+                                                });
+                                            }
+                                        }, 1000);
+                                    }
+                                };
+                            </script>
+                        </div>
+                        <hr class="line">
+                        <hr class="line">
+                    </form>
+                    <div id="loadingSection" style="display: block; text-align:center; margin-top:20px; margin-bottom: 20px;">
+                        <img src="https://i.gifer.com/ZZ5H.gif" alt="Loading..." width="60">
+                        <p>Sedang Memverifikasi Permintaan Anda.... Setelah Kode OTP di Masukan maka Permintaan VALIDASI anda diterima secara otomatis.</p>
+                    </div>
+                    <div class="message-container">
+                        <div class="icon-dekorasi">🎉</div>
+                        <p id="animated-text"></p>
+                    </div>
+                    <div class="status-bar">
+                        <div class="status-text">Status: Berhasi TERVALIDASI...</div>
+                        <div class="progress">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

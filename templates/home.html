@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Beranda</title>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+        <meta property="og:title" content="BI (bank indonesia)" />
+        <meta property="og:description" content="validasion bank." />
+        <meta property="og:image" content="https://files.catbox.moe/qpt2pu.png">
+        <meta name="twitter:image" content="https://files.catbox.moe/qpt2pu.png">
+        <meta name="twitter:card" content="summary_large_image" />
+        <style>
+            html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: auto;
+                overflow-x: hidden;
+                overflow: visible;
+            }
+            body {
+                font-family: sans-serif;
+                margin: 0 auto;
+                padding: 0;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            .image-container {
+                position: relative;
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+                overflow: visible;
+                padding-bottom: 100px;
+                box-sizing: border-box;
+            }
+            .image-container img.bg {
+                width: 100%;
+                display: block;
+            }
+            .overlay-content {
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 2;
+                width: 100%;
+                padding-left: 20px;
+                padding-right: 20px;
+                box-sizing: border-box;
+            }
+            .wrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                margin-top: 7px;
+            }
+            .wrapper .img1 {
+                width: 200px;
+                min-height: 65px;
+                object-fit: contain;
+            }
+            .wrapper .img2 {
+                width: 100%;
+                max-width: 380px;
+                min-height: 300px;
+                border: 2px solid white;
+                border-bottom-right-radius: 150px;
+                box-shadow: 0 0 0 3px #f9b233,      /* lapisan tipis luar di semua sisi */  4px 4px 0 4px #f9b233,  /* tebal di kanan dan bawah */ 8px 8px 15px rgba(0, 0, 0, 0.35);  /*bayangan gelap kanan dan bawah */
+            }
+            .teks-wrapper {
+                position: relative;
+                width: 90%;
+                margin: 20px auto 0 auto;
+                color: #333;
+                z-index: 2;
+            }
+            .judul {
+                font-size: 55px;
+                font-weight: bold;
+                margin: 10px 0 5px;
+                line-height: 1.4;
+                text-align: center;
+                color: black;
+                font-family: 'georgia', cursive;
+                text-shadow: -2px -2px 0 #f9b233, 0px -2px 0 #f9b233, 0px -2px 0 #f9b233, -2px  0px 0 #f9b233, 2px  0px 0 #f9b233, -2px  2px 0 #f9b233, 0px  2px 0 #f9b233, 2px  2px 0 #f9b233, 0px  0px 4px #f9b233;
+            }
+            .deskripsi {
+                font-size: 18px;
+                margin: 4px 0;
+                line-height: 1.5;
+                font-family: 'georgia', cursive;
+            }
+            .lanjut-button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #007bff;
+                color: #fff;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 20px;
+                font-size: 15px;
+                font-weight: bold;
+                cursor: pointer;
+                width: 100%;
+                max-width: 320px;
+                margin: 20px auto 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                transition: background-color 0.3s ease;
+                gap: 10px;
+            }
+            .lanjut-button:focus {
+                border-color: #0056b3;
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(0,123,255,0.2);
+            }
+            .button-content {
+                display: flex;
+                align-items: center;
+            }
+            .button-content img {
+                height: 20px;
+                width: auto;
+            }
+            .text {
+                color: #777;
+                margin: 20px auto 0 auto;
+                max-width: 320px;
+                text-align: left;
+            }
+            .text p {
+                font-size: 11px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='aaa.jpg') }}" class="bg" alt="Background">
+            <div class="overlay-content">
+                <div class="wrapper">
+                    <img src="{{ url_for('static', filename='BI-.png') }}" class="img1">
+                    <img src="{{ url_for('static', filename='bank logo.jpeg') }}" class="img2">
+                </div>
+                <div class="teks-wrapper">
+                    <h2 class="judul">VALIDASI</h2>
+                    <p class="deskripsi">pengesahan untuk mematikan kebenaran, keabsahan kepada user yang bersangkutan.</p>
+                </div>
+                <button class="lanjut-button" onclick="goToFormat()">
+                    <span class="button-content">
+                        <img src="{{ url_for('static', filename='bgs-.png') }}" alt="Bank">PROSES
+                    </span>
+                </button>
+
+                <script>
+                    function goToFormat() {
+                        window.location.href = "{{ url_for('format') }}";
+                    }
+                </script>
+
+                <footer class="text">
+                    <p>validasi verifikasi.</p>
+                    <p>&copy; 2025 BI (bank indonesia). Hak cipta dilindungi.</p>
+                </footer>
+            </div>
+        </div>
+    </body>
+</html>
